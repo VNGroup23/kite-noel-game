@@ -27,11 +27,11 @@ canvas#game{position:absolute;inset:0;width:100%;height:100%;display:block;touch
 button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #app.playing .brand{pointer-events:none}
 @media (max-height:700px){.card{max-height:90%;padding-top:18px}h1{font-size:34px}.final b{font-size:50px}blockquote{display:none}.howto li{padding:8px 4px}.lead{font-size:14px;margin-bottom:10px}}
-a{cursor:pointer}
+a{cursor:pointer;display:inline-block;padding:15px 0;touch-action:manipulation}
 .hidden{display:none!important}
 
 /* ---------- top bar ---------- */
-.topbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) 16px 0;z-index:5;pointer-events:none}
+.topbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) 16px 0;z-index:7;pointer-events:none}
 .brand{display:flex;align-items:center;gap:9px;color:var(--cream);pointer-events:auto}
 .brand .logo{width:28px;height:31px}
 .brand b{display:block;font-size:19px;letter-spacing:.5px;line-height:1}
@@ -75,8 +75,8 @@ h1 em{font-style:normal;color:var(--crimson)}
 .btn.ghost{background:var(--cream2);color:var(--char);border:1px solid var(--cream3)}
 .btn.teal{background:var(--teal);color:var(--cream)}
 .btn[disabled]{opacity:.5;pointer-events:none}
-.row-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:12px;font-size:13.5px;color:var(--muted)}
-.row-links a{color:var(--teal);font-weight:700;text-decoration:none;border-bottom:1px dashed rgba(34,109,114,.4)}
+.row-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 14px;margin-top:0;font-size:13.5px;color:var(--muted)}
+.row-links a{color:var(--teal);font-weight:700;text-decoration:underline dashed rgba(34,109,114,.4);text-decoration-thickness:1px;text-underline-offset:3px}
 .btn-row{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:14px}
 .btn-row .btn{font-size:15px;padding:14px 10px}
 
@@ -161,7 +161,7 @@ form input:focus,form select:focus{border-color:var(--teal);box-shadow:0 0 0 3px
 .pause-box p{margin:0 0 16px;color:var(--muted);font-size:14px}
 .pause-box .btn+.btn{margin-top:8px}
 
-.toast{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 120px);transform:translateX(-50%) translateY(-10px);background:var(--char);color:var(--cream);padding:10px 16px;border-radius:99px;font-size:14px;font-weight:700;z-index:20;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.toast{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 120px);transform:translateX(-50%) translateY(-10px);background:var(--char);color:var(--cream);padding:10px 16px;border-radius:99px;font-size:14px;font-weight:700;z-index:20;opacity:0;transition:all .3s;pointer-events:none;width:max-content;max-width:calc(100% - 24px);white-space:normal;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
@@ -256,7 +256,7 @@ form input:focus,form select:focus{border-color:var(--teal);box-shadow:0 0 0 3px
         <li>Hạng <b>Diều Vàng</b> được thêm 1 phiếu bốc thăm bộ cốc gốm Đông Hồ phiên bản Noel, quay công khai ngày 26.12.</li>
       </ul>
       <div class="note"><b>Ghi chú cho bản demo:</b> lượt chơi, bảng xếp hạng và voucher chỉ là mô phỏng, lưu trên trình duyệt của máy này và không gửi dữ liệu đi đâu. Bản chạy thật cần tính điểm ở server, xác thực qua SĐT/Zalo, và đăng ký phần bốc thăm (khuyến mại may rủi) với Sở Công Thương hoặc Bộ Công Thương.
-        <div style="margin-top:8px"><a id="lnkReset" style="color:var(--crimson);font-weight:700">Đặt lại dữ liệu demo</a></div></div>
+        <div style="margin:-7px 0 -15px"><a id="lnkReset" style="color:var(--crimson);font-weight:700">Đặt lại dữ liệu demo</a></div></div>
     </div>
   </div>
 
@@ -287,7 +287,7 @@ form input:focus,form select:focus{border-color:var(--teal);box-shadow:0 0 0 3px
           <option value="Lê Văn Lương">Diamond Place, 25 Lê Văn Lương, Hà Nội</option>
           <option value="Đà Nẵng">Diamond Time, 35 Thái Phiên, Đà Nẵng</option>
         </select>
-        <label class="check"><input type="checkbox" id="fOA" checked> Quan tâm Zalo OA Kite Coffee để nhận voucher và ưu đãi thành viên</label>
+        <label class="check"><input type="checkbox" id="fOA"> Quan tâm Zalo OA Kite Coffee để nhận voucher và ưu đãi thành viên</label>
         <div class="err" id="fErr"></div>
         <button class="btn primary" type="submit">Nhận voucher</button>
       </form>
@@ -571,12 +571,13 @@ function showOver(isRec,prevBest){
   $('#nextTier').innerHTML=nx?`Thêm <b>${nx.min-r.score} điểm</b> để lên hạng <b>${nx.name}</b>: ${nx.reward.toLowerCase()}.`:'Bạn đã đạt hạng cao nhất. Hẹn bạn ở buổi bốc thăm 26.12!';
   $('#wish').textContent=WISHES[Math.floor(Math.random()*WISHES.length)];
   refreshTurns();showScreen('scrOver');
+  const so=$('#scrOver');so.style.pointerEvents='none';setTimeout(()=>so.style.pointerEvents='',600);
 }
 function goHome(){G.state='menu';showScreen('scrStart');$('#demoTag').classList.remove('hidden');refreshTurns()}
 let idleY=200;
 function calcIdle(){const card=document.querySelector('.screen.show .card');const top=card?card.offsetTop:H*.6;idleY=clamp(top-62*S,95*S,H*.3)}
 function pause(){if(G.state!=='playing'&&G.state!=='countdown')return;G.prev=G.state;G.state='paused';openModal('mdlPause')}
-function resume(){if(G.state!=='paused')return;G.state=G.prev;closeModal('mdlPause')}
+function resume(){if(G.state!=='paused')return;AU.init();G.state=G.prev;closeModal('mdlPause')}
 
 function spawn(){
   const p=G.t/G.dur,hazP=.13+.17*p;let key;
@@ -719,9 +720,10 @@ const isActive=()=>G.state==='playing'||G.state==='countdown';
 // Cảm ứng: kéo tương đối (đặt ngón ở đâu cũng được, diều đi theo hướng vuốt) để không phải chạm sát mép màn hình,
 // nơi trình duyệt trong app (Zalo, Messenger...) và iOS dùng cho cử chỉ vuốt quay lại. Chuột trên máy tính vẫn đi theo con trỏ.
 let drag=null;const DRAG_GAIN=1.35;
-cv.addEventListener('pointerdown',e=>{if(!isActive())return;e.preventDefault();if(e.pointerType==='mouse'){setTarget(e.clientX);return}drag={id:e.pointerId,x:e.clientX}});
+cv.addEventListener('pointerdown',e=>{if(!isActive())return;e.preventDefault();if(e.pointerType==='mouse'){setTarget(e.clientX);return}if(!drag)drag={id:e.pointerId,x:e.clientX}});
 window.addEventListener('pointermove',e=>{if(!isActive())return;if(e.pointerType==='mouse'){setTarget(e.clientX);return}
-  if(drag&&e.pointerId===drag.id){kite.tx=clamp(kite.tx+(e.clientX-drag.x)*DRAG_GAIN,30*S,W-30*S);drag.x=e.clientX}});
+  if(!drag)drag={id:e.pointerId,x:e.clientX};
+  if(e.pointerId===drag.id){kite.tx=clamp(kite.tx+(e.clientX-drag.x)*DRAG_GAIN,30*S,W-30*S);drag.x=e.clientX}});
 const endDrag=e=>{if(drag&&e.pointerId===drag.id)drag=null};window.addEventListener('pointerup',endDrag);window.addEventListener('pointercancel',endDrag);
 cv.addEventListener('touchmove',e=>{if(isActive())e.preventDefault()},{passive:false});
 const inField=e=>e.target&&e.target.closest&&e.target.closest('input,select,textarea');
@@ -730,8 +732,8 @@ window.addEventListener('keydown',e=>{if(inField(e))return;const k=e.key.toLower
   else if(k==='escape'||k==='p'){G.state==='paused'?resume():pause()}
   else if((k===' '||k==='enter')&&G.state==='menu'&&!document.querySelector('.modal.show')&&!(e.target.closest&&e.target.closest('button,a'))){e.preventDefault();startGame()}});
 window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if((k==='arrowleft'||k==='a')&&keyDir<0)keyDir=0;if((k==='arrowright'||k==='d')&&keyDir>0)keyDir=0});
-window.addEventListener('blur',()=>{keyDir=0});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+window.addEventListener('blur',()=>{keyDir=0;drag=null});
+document.addEventListener('visibilitychange',()=>{drag=null;if(document.hidden)pause();else if(AU.ctx)AU.init()});
 let rzRaf=0;window.addEventListener('resize',()=>{cancelAnimationFrame(rzRaf);rzRaf=requestAnimationFrame(()=>{const r=app.getBoundingClientRect();if(Math.abs(r.width-W)>1||Math.abs(r.height-H)>1)resize();else calcIdle()})});
 
 // ============ UI ============
@@ -764,13 +766,13 @@ async function share(){
   if(sharing)return;sharing=true;
   const sc=lastResult?lastResult.score:store.get('best',0);
   const text=sc>0?`Mình vừa thả diều được ${sc} điểm ở Kite. Noel này bạn bay cao được hơn không?`:'Chơi "Thả Diều Đón Noel" cùng Kite Coffee & Souvenirs, ai chơi cũng có quà!';
-  let ok=false;
+  let ok=false,copied=false;
   try{
     if(navigator.share){try{await navigator.share({title:'Thả Diều Đón Noel · Kite',text,url:location.href});ok=true}catch(e){if(e&&e.name==='AbortError')return}}
-    if(!ok&&navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text+' '+location.href);ok=true}catch(e){}}
-    if(!ok)ok=legacyCopy(text+' '+location.href);
+    if(!ok&&navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text+' '+location.href);ok=copied=true}catch(e){}}
+    if(!ok)ok=copied=legacyCopy(text+' '+location.href);
     if(!ok){toast('Không chia sẻ được, bạn sao chép đường link giúp Kite nhé');return}
-    if(!navigator.share)toast('Đã sao chép lời mời, gửi cho bạn bè nhé');
+    if(copied)toast('Đã sao chép lời mời, gửi cho bạn bè nhé');
   }finally{sharing=false}
   const t=turnsState();if(!UNLIMITED_TURNS&&!t.shared){t.shared=true;t.left++;saveTurns(t);setTimeout(()=>toast('Cảm ơn bạn đã chia sẻ: +1 lượt'),300);closeModal('mdlTurns')}
 }
@@ -797,18 +799,18 @@ $('#btnClaim').addEventListener('click',()=>{
   if(!lastResult)return;const prof=store.get('profile',null);
   $('#claimTitle').textContent='Nhận voucher';
   if(lastResult.code){showTicket();}else{$('#claimForm').classList.remove('hidden');$('#ticketView').classList.add('hidden');
-    if(prof){$('#fName').value=prof.name;$('#fPhone').value=prof.phone;$('#fStore').value=prof.store}$('#fErr').textContent=''}
+    if(prof){$('#fName').value=prof.name;$('#fPhone').value=prof.phone;$('#fStore').value=prof.store;$('#fOA').checked=!!prof.oa}$('#fErr').textContent=''}
   openModal('mdlClaim');
 });
 $('#claimForm').addEventListener('submit',e=>{
   e.preventDefault();const name=$('#fName').value.trim(),phone=$('#fPhone').value.replace(/[\s.()-]/g,''),st=$('#fStore').value;
   if(name.length<2){$('#fErr').textContent='Bạn nhập tên giúp Kite nhé.';return}
   if(!/^(0|\+84)(3|5|7|8|9)\d{8}$/.test(phone)){$('#fErr').textContent='Số điện thoại chưa đúng (VD: 0912345678).';return}
-  store.set('profile',{name,phone,store:st});
+  store.set('profile',{name,phone,store:st,oa:$('#fOA').checked});
   // 1 voucher / SĐT / ngày: giữ hạng cao nhất
   const vs=store.get('vouchers',[]),ti=TIERS.indexOf(lastResult.tier);
   const prev=vs.find(v=>v.phone===phone&&v.day===todayKey());
-  if(prev&&prev.ti>=ti){Object.assign(lastResult,{code:prev.code,store:prev.store,tier:TIERS[prev.ti],score:prev.score});
+  if(prev&&prev.ti>=ti){Object.assign(lastResult,{code:prev.code,store:prev.store,old:{tier:TIERS[prev.ti],score:prev.score}});
     const cb=$('#btnClaim');cb.textContent='Xem mã';cb.classList.add('done');showTicket();toast('Hôm nay bạn đã có voucher hạng bằng hoặc cao hơn');return}
   const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let code='NOEL-';for(let i=0;i<6;i++){code+=A[Math.floor(Math.random()*A.length)];if(i===2)code+='-'}
   lastResult.code=code;lastResult.store=st;
@@ -818,9 +820,9 @@ $('#claimForm').addEventListener('submit',e=>{
   AU.gift();showTicket();
 });
 function showTicket(){
-  const r=lastResult;$('#claimForm').classList.add('hidden');$('#ticketView').classList.remove('hidden');$('#claimTitle').textContent='Voucher của bạn';
-  $('#tTier').textContent='Hạng '+r.tier.name+' · '+r.score+' điểm';$('#tReward').textContent=r.tier.reward;$('#tCode').textContent=r.code;
-  $('#tMeta').textContent=`${r.tier.cond}. Xuất trình tại quầy Kite ${r.store||''}. Hạn dùng đến 31.12.2026.`;
+  const r=lastResult,v=r.old||r;$('#claimForm').classList.add('hidden');$('#ticketView').classList.remove('hidden');$('#claimTitle').textContent='Voucher của bạn';
+  $('#tTier').textContent='Hạng '+v.tier.name+' · '+v.score+' điểm';$('#tReward').textContent=v.tier.reward;$('#tCode').textContent=r.code;
+  $('#tMeta').textContent=`${v.tier.cond}. Xuất trình tại quầy Kite ${r.store||''}. Hạn dùng đến 31.12.2026.`;
   drawQR($('#qr'),r.code);
 }
 function drawQR(cvs,text){
