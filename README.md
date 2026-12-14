@@ -2,6 +2,8 @@
 
 Bản demo mini-game Giáng sinh 2026 cho chuỗi Kite Coffee & Souvenirs. Mỗi ván kéo dài 45 giây: người chơi lái cánh diều logo Kite bay qua đêm Noel Hà Nội, hứng các món trong menu và hộp quà, né mây giông và cục than. Điểm đạt được quy đổi ra voucher.
 
+> **Bản thử nghiệm:** đang bật chơi không giới hạn lượt (`UNLIMITED_TURNS = true` trong `index.html`). Khi chạy thật đổi thành `false` để quay lại 3 lượt mỗi ngày.
+
 ## Chạy thử
 
 Không cần build: mở trực tiếp `index.html` trên trình duyệt, hoặc chạy:
